@@ -72,30 +72,69 @@ connectButton.onclick = async () => {
   });
 };
 
+// const talkButton = document.getElementById('talk-button');
+// talkButton.onclick = async () => {
+//   // connectionState not supported in firefox
+//   if (peerConnection?.signalingState === 'stable' || peerConnection?.iceConnectionState === 'connected') {
+//     const talkResponse = await fetchWithRetries(`${DID_API.url}/talks/streams/${streamId}`, {
+//       method: 'POST',
+//       headers: {
+//         Authorization: `Basic ${DID_API.key}`,
+//         'Content-Type': 'application/json',
+//       },
+//       body: JSON.stringify({
+//         script: {
+//           type: 'audio',
+//           audio_url: 'https://d-id-public-bucket.s3.us-west-2.amazonaws.com/webrtc.mp3',
+//         },
+//         driver_url: 'bank://lively/',
+//         config: {
+//           stitch: true,
+//         },
+//         session_id: sessionId,
+//       }),
+//     });
+
+//     const responseJSON = await talkResponse.json();
+//     console.log('Talk response:', responseJSON);  // Log the response JSON to the console.
+//   }
+// };
+
+
 const talkButton = document.getElementById('talk-button');
 talkButton.onclick = async () => {
   // connectionState not supported in firefox
   if (peerConnection?.signalingState === 'stable' || peerConnection?.iceConnectionState === 'connected') {
-    const talkResponse = await fetchWithRetries(`${DID_API.url}/talks/streams/${streamId}`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Basic ${DID_API.key}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
+    try {
+      const requestBody = {
         script: {
-          type: 'audio',
-          audio_url: 'https://d-id-public-bucket.s3.us-west-2.amazonaws.com/webrtc.mp3',
+          type: 'text',                   // Set type to 'text'
+          input: 'there is so much i could say here. its insane and amazing' // Provide the text you want to convert to audio
         },
         driver_url: 'bank://lively/',
         config: {
           stitch: true,
         },
         session_id: sessionId,
-      }),
-    });
+      };
+
+      const response = await fetchWithRetries(`${DID_API.url}/talks/streams/${streamId}`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Basic ${DID_API.key}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestBody),
+      });
+
+      const responseData = await response.json();
+      console.log('Response:', responseData);
+    } catch (error) {
+      console.error('Error while making the request:', error);
+    }
   }
 };
+
 
 const destroyButton = document.getElementById('destroy-button');
 destroyButton.onclick = async () => {
@@ -233,7 +272,7 @@ function setVideoElement(stream) {
 
 function playIdleVideo() {
   talkVideo.srcObject = undefined;
-  talkVideo.src = 'or_idle.mp4';
+  talkVideo.src = './or_idle.mp4';
   talkVideo.loop = true;
 }
 
