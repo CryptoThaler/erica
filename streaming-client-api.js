@@ -1,5 +1,9 @@
 'use strict';
-import DID_API from './api.json' assert { type: 'json' };
+const DID_API = {
+  key: process.env.REACT_APP_KEY,
+  url: process.env.REACT_APP_URL
+};
+
 
 if (DID_API.key == '🤫') alert('Please put your api key inside ./api.json and restart..');
 
