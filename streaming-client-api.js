@@ -1,7 +1,9 @@
 'use strict';
+
+
 const DID_API = {
-  key: process.env.REACT_APP_KEY,
-  url: process.env.REACT_APP_URL
+  key: "bGVpZmFjaHJpc3RpYW5AZ21haWwuY29t:3iCGhhsDDossqE_g8Imdx",
+  url: "https://api.d-id.com"
 };
 
 
@@ -113,7 +115,7 @@ talkButton.onclick = async () => {
       const requestBody = {
         script: {
           type: 'text',                   // Set type to 'text'
-          input: 'there is so much i could say here. its insane and amazing' // Provide the text you want to convert to audio
+          input: document.getElementById('puts').value ? document.getElementById('puts').value : 'didnt work sorry bro' // Provide the text you want to convert to audio
         },
         driver_url: 'bank://lively/',
         config: {

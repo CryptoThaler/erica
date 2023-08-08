@@ -6,5 +6,11 @@
   },
   "scripts": {
     "dev": "node app.js"
-  }
+  },
+  "name": "live-streaming-demo",
+  "description": "* (install express) open a terminal in the folder and run  - npm install express\r * (add your api key) edit the `api.json` inside the uncompressed folder and replace the emoji with your key",
+  "version": "1.0.0",
+  "main": "index.js",
+  "author": "",
+  "license": "ISC"
 }
