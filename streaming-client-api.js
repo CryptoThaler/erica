@@ -402,62 +402,115 @@ const inputFunction = async (updatedHistory) => {
 
 // *** below OG
 
+// document.getElementById('talk-button').onclick = async () => {
+//   const a = document.getElementById('puts').value;
+//   console.log(a, 'the input value');
+
+//   try {
+//     const input = await inputFunction(a);
+//     // console.log(input);
+//   // console.log(typeof input)
+
+// const bob = JSON.parse(input)
+// // console.log(bob, 'bob')
+//     console.log(bob.reply, 'reply')
+
+//     const final = bob.reply
+//      talkButton(final);
+//   } catch (error) {
+//     console.error('Error:', error);
+//   }
+// };
+
+// below one was newer and working
+
+// document.getElementById('talk-button').onclick = async () => {
+//   const a = document.getElementById('puts').value;
+//   // console.log(a, 'the input value');
+
+//   // Limit the input to a maximum of 500 characters
+//   const truncatedInput = a.substring(0, 1000);
+
+//   try {
+//     // Sanitize the input by removing unwanted characters or formatting
+//     const sanitizedInput = sanitizeInput(truncatedInput);
+
+//     const input = await inputFunction(sanitizedInput);
+//     // ...
+
+//     console.log(input, 'input')
+// const bob = JSON.parse(input)
+
+// let final = bob.reply;
+
+// if(!final){ console.log('error in reply') }
+
+//     talkButton(final)
+//   } catch (error) {
+//     console.error('Error:', error);
+//   }
+// };
+
+// // Function to sanitize input (modify as needed)
+// function sanitizeInput(input) {
+//   // Example: Remove HTML tags using a regular expression
+//   const sanitizedInput = input.replace(/<\/?[^>]+(>|$)/g, '');
+//   return sanitizedInput;
+// }
+
+
+// const theButton = document.getElementById('talk-button')
+
+// Initialize the conversation history from localStorage
+let conversationHistory = localStorage.getItem("conversationHistory") || "";
+
+// Function to update and save conversation history
+function updateConversationHistory(newMessage) {
+  conversationHistory += newMessage;
+  console.log(conversationHistory, 'history')
+  localStorage.setItem("conversationHistory", conversationHistory);
+}
+
 document.getElementById('talk-button').onclick = async () => {
   const a = document.getElementById('puts').value;
-  console.log(a, 'the input value');
-
+  
   try {
-    const input = await inputFunction(a);
-    // console.log(input);
-  // console.log(typeof input)
+   
+    const theHistory = localStorage.getItem('conversationHistory') || ''
+    const latestMessage = `${theHistory} Question: ${a}`
 
-const bob = JSON.parse(input)
-// console.log(bob, 'bob')
-    console.log(bob.reply, 'reply')
+    const input = await inputFunction(latestMessage);
 
-    const final = bob.reply
-     talkButton(final);
-  } catch (error) {
-    console.error('Error:', error);
-  }
-};
+    const bob = JSON.parse(input);
 
-document.getElementById('talk-button').onclick = async () => {
-  const a = document.getElementById('puts').value;
-  // console.log(a, 'the input value');
+    let final = bob.reply;
 
-  // Limit the input to a maximum of 500 characters
-  const truncatedInput = a.substring(0, 1000);
+    if (!final) {
+      console.log('error in reply');
+    }
 
-  try {
-    // Sanitize the input by removing unwanted characters or formatting
-    const sanitizedInput = sanitizeInput(truncatedInput);
+    // Add the new message to the conversation history
+    const newMessage = ` Question: ${a} Response: ${final} ${new Date().toISOString()} `;
 
-    const input = await inputFunction(sanitizedInput);
-    // ...
+    // update localStorage with new question and responses
+    updateConversationHistory(newMessage);
 
-    console.log(input, 'input')
-const bob = JSON.parse(input)
+    // Trigger the talkButton function with the final response
+    // send newMessage to talkButton to be spoken
 
-let final = bob.reply;
+    // talkButton(newMessage)
 
-if(!final){ console.log('error in reply') }
+    // talkButton(final);
 
-    talkButton(final)
+    console.log('log of talkButton final response:', final)
+
   } catch (error) {
     console.error('Error:', error);
   }
 };
 
 // Function to sanitize input (modify as needed)
-function sanitizeInput(input) {
-  // Example: Remove HTML tags using a regular expression
-  const sanitizedInput = input.replace(/<\/?[^>]+(>|$)/g, '');
-  return sanitizedInput;
-}
 
-
-// const theButton = document.getElementById('talk-button')
 
 
 

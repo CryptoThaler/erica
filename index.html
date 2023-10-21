@@ -111,10 +111,13 @@
 /* max-height: 65vh;
 min-height: 65vh;
 min-width: 28w;
+
 max-width: 28vw; */
 /* Ensure the video covers the entire container */
   width: 30%; /* Take up full width of the container */
-  height: 23%; /* Take up full height of the container */
+  height: 239px;
+
+
 }
 
 video {
@@ -179,6 +182,7 @@ button:hover {
         <button id="connect-button" type="button" style="display: none">Connect</button>
 
         <button id="talk-button" type="button">Send</button>
+        <button id="reset" type="button" onclick="go()">Clear</button>
         <button id="destroy-button" type="button" style="display: none">Destroy</button>
       </div>
 
@@ -196,5 +200,16 @@ button:hover {
     </div>
 
     <script type="module" src="./index.js"></script>
+    <script>
+    
+    const go = () => {
+
+// Remove the "conversationHistory" item from localStorage
+localStorage.removeItem("conversationHistory");
+alert('localStorage cleared')
+
+    }
+    
+    </script>
   </body>
 </html>
