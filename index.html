@@ -14,7 +14,8 @@
 
       * {
         background-color: black;
-        color: dodgerblue;
+        color: lightgreen;
+        /* color: dodgerblue; */
       }
 
       .peerConnectionState-new {
@@ -108,16 +109,17 @@
 }
 
 #video-wrapper video {
+
+  /* transform:translate(10px, 10px) */
 /* max-height: 65vh;
 min-height: 65vh;
 min-width: 28w;
 
+
 max-width: 28vw; */
 /* Ensure the video covers the entire container */
-  width: 30%; /* Take up full width of the container */
-  height: 239px;
-
-
+  /* width: 30%; Take up full width of the container */
+  height: 339px;
 }
 
 video {
@@ -206,8 +208,8 @@ button:hover {
 
 // Remove the "conversationHistory" item from localStorage
 localStorage.removeItem("conversationHistory");
-alert('localStorage cleared')
-
+document.getElementById('puts').value = ''
+alert('cleared conversation history ')
     }
     
     </script>

@@ -1,6 +1,10 @@
 
 const DID_API = {
-  key: "bXRtdXNpY2FuZGFydEBnbWFpbC5jb20:Xetf8nC2cYjSAQzX7H5pL",
+
+  // key: "bXRtdXNpY2FuZGFydEBnbWFpbC5jb20:Xetf8nC2cYjSAQzX7H5pL",
+
+  key: "cG9ja2V0ZGVza21vYmlsZUBnbWFpbC5jb20:IYSmcizHX5mKmwNrEEGQm",
+
   url: "https://api.d-id.com"
 };
 
@@ -89,37 +93,6 @@ connectButton.onclick = async () => {
     }),
   });
 };
-
-// const talkButton = document.getElementById('talk-button');
-// talkButton.onclick = async () => {
-//   // connectionState not supported in firefox
-//   if (peerConnection?.signalingState === 'stable' || peerConnection?.iceConnectionState === 'connected') {
-//     const talkResponse = await fetchWithRetries(`${DID_API.url}/talks/streams/${streamId}`, {
-//       method: 'POST',
-//       headers: {
-//         Authorization: `Basic ${DID_API.key}`,
-//         'Content-Type': 'application/json',
-//       },
-//       body: JSON.stringify({
-//         script: {
-//           type: 'audio',
-//           audio_url: 'https://d-id-public-bucket.s3.us-west-2.amazonaws.com/webrtc.mp3',
-//         },
-//         driver_url: 'bank://lively/',
-//         config: {
-//           stitch: true,
-//         },
-//         session_id: sessionId,
-//       }),
-//     });
-
-//     const responseJSON = await talkResponse.json();
-//     console.log('Talk response:', responseJSON);  // Log the response JSON to the console.
-//   }
-// };
-
-
-// const talkButton = document.getElementById('talk-button');
 
 
 const talkButton = async (input) => {
@@ -399,68 +372,6 @@ const inputFunction = async (updatedHistory) => {
 };
 
 
-
-// *** below OG
-
-// document.getElementById('talk-button').onclick = async () => {
-//   const a = document.getElementById('puts').value;
-//   console.log(a, 'the input value');
-
-//   try {
-//     const input = await inputFunction(a);
-//     // console.log(input);
-//   // console.log(typeof input)
-
-// const bob = JSON.parse(input)
-// // console.log(bob, 'bob')
-//     console.log(bob.reply, 'reply')
-
-//     const final = bob.reply
-//      talkButton(final);
-//   } catch (error) {
-//     console.error('Error:', error);
-//   }
-// };
-
-// below one was newer and working
-
-// document.getElementById('talk-button').onclick = async () => {
-//   const a = document.getElementById('puts').value;
-//   // console.log(a, 'the input value');
-
-//   // Limit the input to a maximum of 500 characters
-//   const truncatedInput = a.substring(0, 1000);
-
-//   try {
-//     // Sanitize the input by removing unwanted characters or formatting
-//     const sanitizedInput = sanitizeInput(truncatedInput);
-
-//     const input = await inputFunction(sanitizedInput);
-//     // ...
-
-//     console.log(input, 'input')
-// const bob = JSON.parse(input)
-
-// let final = bob.reply;
-
-// if(!final){ console.log('error in reply') }
-
-//     talkButton(final)
-//   } catch (error) {
-//     console.error('Error:', error);
-//   }
-// };
-
-// // Function to sanitize input (modify as needed)
-// function sanitizeInput(input) {
-//   // Example: Remove HTML tags using a regular expression
-//   const sanitizedInput = input.replace(/<\/?[^>]+(>|$)/g, '');
-//   return sanitizedInput;
-// }
-
-
-// const theButton = document.getElementById('talk-button')
-
 // Initialize the conversation history from localStorage
 let conversationHistory = localStorage.getItem("conversationHistory") || "";
 
@@ -491,6 +402,7 @@ document.getElementById('talk-button').onclick = async () => {
 
     // Add the new message to the conversation history
     const newMessage = ` Question: ${a} Response: ${final} ${new Date().toISOString()} `;
+    const newSpokenMessage = final;
 
     // update localStorage with new question and responses
     updateConversationHistory(newMessage);
@@ -498,9 +410,9 @@ document.getElementById('talk-button').onclick = async () => {
     // Trigger the talkButton function with the final response
     // send newMessage to talkButton to be spoken
 
-    // talkButton(newMessage)
+   talkButton(newSpokenMessage.replaceAll("Question:", "").replaceAll("Response:", ""))
 
-    console.log('log of talkButton final response:', final)
+    console.log('spoken message: ', newSpokenMessage)
 
   } catch (error) {
     console.error('Error:', error);
