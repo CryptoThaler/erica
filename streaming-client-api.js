@@ -1,13 +1,20 @@
-'use strict';
-
 
 const DID_API = {
-  key: "bGVpZmFjaHJpc3RpYW5AZ21haWwuY29t:3iCGhhsDDossqE_g8Imdx",
+  key: "bXRtdXNpY2FuZGFydEBnbWFpbC5jb20:Xetf8nC2cYjSAQzX7H5pL",
   url: "https://api.d-id.com"
 };
 
-
 if (DID_API.key == '🤫') alert('Please put your api key inside ./api.json and restart..');
+
+// const input =  document.getElementById('putsd')?.value ? document.getElementById('putsd')?.value : 'didnt work sorry bro' 
+
+// const input = 'testing for pleasure'
+
+
+
+// change input here to call out to gpt API, so backend calls from other build, await them
+// then response = 'input'
+// then just have to fire the click() method on "Start"
 
 const RTCPeerConnection = (
   window.RTCPeerConnection ||
@@ -38,6 +45,11 @@ connectButton.onclick = async () => {
     return;
   }
 
+// ***
+  
+
+ 
+// ***
   stopAllStreams();
   closePC();
 
@@ -48,7 +60,7 @@ connectButton.onclick = async () => {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      source_url: 'https://d-id-public-bucket.s3.amazonaws.com/or-roman.jpg',
+      source_url: 'https://mymodernmet.com/wp/wp-content/uploads/2017/04/redheads-brian-dowling-22.jpg',
     }),
   });
 
@@ -107,15 +119,21 @@ connectButton.onclick = async () => {
 // };
 
 
-const talkButton = document.getElementById('talk-button');
-talkButton.onclick = async () => {
+// const talkButton = document.getElementById('talk-button');
+
+
+const talkButton = async (input) => {
+console.log(input, 'input')
+
+  // return;
   // connectionState not supported in firefox
   if (peerConnection?.signalingState === 'stable' || peerConnection?.iceConnectionState === 'connected') {
     try {
       const requestBody = {
         script: {
-          type: 'text',                   // Set type to 'text'
-          input: document.getElementById('puts').value ? document.getElementById('puts').value : 'didnt work sorry bro' // Provide the text you want to convert to audio
+          type: 'text', 
+          input: input                  // Set type to 'text'
+          // Provide the text you want to convert to audio
         },
         driver_url: 'bank://lively/',
         config: {
@@ -278,7 +296,7 @@ function setVideoElement(stream) {
 
 function playIdleVideo() {
   talkVideo.srcObject = undefined;
-  talkVideo.src = './or_idle.mp4';
+  talkVideo.src = './redhead.mp4';
   talkVideo.loop = true;
 }
 
@@ -330,3 +348,71 @@ async function fetchWithRetries(url, options, retries = 1) {
     }
   }
 }
+
+
+function forceClickButton() {
+  connectButton.click();
+}
+forceClickButton()
+
+// setTimeout(()=> {
+//   talkButton(input)}, 4000)
+
+//  talkButton(input)
+
+
+const inputFunction = async (updatedHistory) => {
+  console.log(updatedHistory, 'latest');
+
+  const payload = {
+    text: updatedHistory.replaceAll(
+      '<-- use text before this sentence is a conversation between you and me. isoDateStrings are provided as timestamps before the Response. If asked your thoughts or feelings, respond only with an insightful and balanced portrayal of the topic, if asked how you are feeling respond with Im doing great, thanks for asking! Using all this information, and only include date time if asked, answer the following question, and call functions if necessary. --> ', '').replaceAll('Response :', '').replaceAll('\\', ''),
+    code: '2c6ee24b09816a6f14f95d1698b24ead'
+  };
+
+  const payloadSize = new Blob([JSON.stringify(payload)]).size + new Blob([JSON.stringify(updatedHistory)]).size;
+
+  console.log(payloadSize, '############');
+
+  if (payloadSize > 10000) {
+    alert(`You've reached the character length limit of the API (10000 characters). You submitted ${payloadSize} characters. Please clear your conversation.`);
+    console.log('Character limit reached');
+    return null; // Add a return statement
+  }
+
+  const response = await fetch("http://localhost:3001/greeting", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP error! Status: ${response.status}`);
+  }
+
+  // Extract and log the response content
+  const responseBody = await response.text();
+  console.log(responseBody, 'response!!!');
+  return responseBody; // Return the response content
+};
+
+document.getElementById('talk-button').onclick = async () => {
+  const a = document.getElementById('puts').value;
+  console.log(a, 'the input value');
+
+  try {
+    const input = await inputFunction(a);
+    console.log(input);
+    talkButton(input);
+  } catch (error) {
+    console.error('Error:', error);
+  }
+};
+
+
+// const theButton = document.getElementById('talk-button')
+
+
+

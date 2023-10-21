@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>D-ID Streaming POC</title>
+    <title>Erica</title>
     <!-- added google fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,6 +11,12 @@
     />
 
     <style>
+
+      * {
+        background-color: black;
+        color: dodgerblue;
+      }
+
       .peerConnectionState-new {
         color: cornflowerblue;
       }
@@ -81,7 +87,7 @@
       }
 
       #content {
-        width: 820px;
+        width: 100vw;
         position: relative;
         margin: 0 auto;
       }
@@ -98,8 +104,9 @@
         border: none;
         font-size: 16px;
         margin: 0 5px;
-        background-color: #7459fe;
-        color: #fff;
+        background-color: black;
+        border: 2px solid white;
+        color: lightgreen;
       }
 
       button:hover {
@@ -122,22 +129,37 @@
         padding-bottom: 10px;
       }
 
+      #talk-video {
+        margin-top: 4%;
+        margin-left: auto;
+        margin-right: auto;
+        position: relative;
+        height: 65vh
+
+      }
+
       #video-wrapper {
-        background: url(bg.png);
-        height: 500px;
-        background-position: top;
+        /* background: url(bg.png); */
+        background-color: black;
+        background-position: center;
+        background-size: cover;
+        height: 480px;
+        margin: auto;
+        left: 50
+        
       }
 
       #video-wrapper div {
-        width: 400px;
+        background-color: black;
+        width: 50vw;
         margin: 0 auto;
-        padding: 50px 0 0 0;
+        /* padding: 50px 0 0 0; */
       }
       video {
         display: block;
         /*border:1px solid;*/
         border-radius: 50%;
-        background-color: #fff;
+        background-color: black;
       }
     </style>
   </head>
@@ -148,29 +170,31 @@
       <!-- added "id=video-wrapper" -->
       <div id="video-wrapper">
         <div>
-          <video id="talk-video" width="400" height="400" autoplay></video>
+          <video id="talk-video" autoplay></video>
         </div>
       </div>
       <br />
 
       <!-- added div#buttons -->
       <div id="buttons">
-        <button id="connect-button" type="button">Connect</button>
+        <input type="text" id="puts" style="width: 100"></input> 
+        <button id="connect-button" type="button" style="display: none">Connect</button>
 
-        <input type="text" id="puts"></input>
-        <button id="talk-button" type="button">Start</button>
-        <button id="destroy-button" type="button">Destroy</button>
+       
+        <button id="talk-button" type="button">Send</button>
+        <button id="destroy-button" type="button" style="display: none">Destroy</button>
       </div>
 
       <!-- added div#status -->
-      <div id="status">
+      <div id="status" style="text-align: center">
         <!-- removed the wrapping <div> tags -->
         ICE gathering status: <label id="ice-gathering-status-label"></label
         ><br />
         ICE status: <label id="ice-status-label"></label><br />
         Peer connection status: <label id="peer-status-label"></label><br />
         Signaling status: <label id="signaling-status-label"></label><br />
-        Streaming status: <label id="streaming-status-label"></label><br />
+
+        <section style="display: none">Streaming status: <label id="streaming-status-label" ></label><br /></section>
       </div>
     </div>
 
