@@ -148,6 +148,8 @@ app.post('/greeting', async (req, res) => {
         const weatherData = response.data;
         const temperature = weatherData.current.temperature;
         const locationName = weatherData.location.name;
+
+        console.log(JSON.stringify(weatherData))
     
         return `Current temperature in ${locationName} is ${temperature} ${unit === 'imperial' ? 'F' : 'C'}`;
       } catch (error) {
@@ -250,7 +252,7 @@ async function get_realtime_data(query) {
           messages: messages,
           functions: functions,
           function_call: 'auto',
-           // max_tokens: 60, // Specify the desired length in tokens
+           max_tokens: 200, // Specify the desired length in tokens
           
         }, axiosConfig);
       

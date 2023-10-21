@@ -394,7 +394,7 @@ const inputFunction = async (updatedHistory) => {
 
   // Extract and log the response content
   const responseBody = await response.text();
-  console.log(responseBody, 'response!!!');
+  // console.log(responseBody, 'response!!!');
   return responseBody; // Return the response content
 };
 
@@ -404,8 +404,17 @@ document.getElementById('talk-button').onclick = async () => {
 
   try {
     const input = await inputFunction(a);
-    console.log(input);
-    talkButton(input);
+    // console.log(input);
+
+
+  console.log(typeof input)
+
+const bob = JSON.parse(input)
+console.log(bob, 'bob')
+    console.log(bob.reply, 'reply')
+
+    const final = bob.reply
+     talkButton(final);
   } catch (error) {
     console.error('Error:', error);
   }

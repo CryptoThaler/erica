@@ -101,7 +101,7 @@ app.post('/greeting', async (req, res) => {
     const openaiResponse = await openai.createCompletion({
       model: 'text-davinci-003',
       prompt: text,
-      max_tokens: 1000,
+      max_tokens: 300,
       n: 1,
       stop: null,
       temperature: 0.5,

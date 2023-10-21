@@ -78,89 +78,87 @@
       .streamingState-empty {
         color: grey;
       }
+      body {
+  background-color: black;
+  color: dodgerblue;
+  font-family: 'Mulish', sans-serif;
+  text-align: center;
+}
 
-      /* added css from here */
+#content {
+  width: 100%;
+  text-align: center;
+}
+#video-wrapper {
+  background-color: black;
+  background-position: center;
+  background-size: cover;
+  max-width: 800px; /* Adjust this value to your desired maximum width */
+  max-height: 600px; /* Adjust this value to your desired maximum height */
+  margin: 0 auto;
+  display: flex;
+  align-items: center; /* Center vertically */
+  justify-content: center; /* Center horizontally */
+  position: relative; /* For the absolute position of the video element */
+}
+#video-wrapper div {
+  width: 80vw;
+  margin: 0 auto;
+  padding-top: 20px; /* Add some padding to separate from video */
+}
 
-      body * {
-        font-family: 'Mulish', sans-serif;
-        text-align: center;
-      }
+#video-wrapper video {
+/* max-height: 65vh;
+min-height: 65vh;
+min-width: 28w;
+max-width: 28vw; */
+/* Ensure the video covers the entire container */
+  width: 30%; /* Take up full width of the container */
+  height: 23%; /* Take up full height of the container */
+}
 
-      #content {
-        width: 100vw;
-        position: relative;
-        margin: 0 auto;
-      }
+video {
+  /* border-radius: 50%; */
+  background-color: black;
 
-      #buttons {
-        clear: both;
-        padding: 0 0 0 0;
-        text-align: center;
-      }
+ /* Position the video element absolutely within the wrapper */
 
-      button {
-        padding: 10px 20px;
-        border-radius: 5px;
-        border: none;
-        font-size: 16px;
-        margin: 0 5px;
-        background-color: black;
-        border: 2px solid white;
-        color: lightgreen;
-      }
+}
 
-      button:hover {
-        background-color: #9480ff;
-        cursor: pointer;
-        transition: all 0.2s ease-out;
-      }
+#buttons {
+  text-align: center;
+  margin-top: 2%; /* Adjust the top margin to control spacing */
+}
 
-      #status {
-        clear: both;
-        padding: 20px 0 0 0;
-        text-align: left;
-        display: inline-block;
-        zoom: 1;
-        line-height: 140%;
-        font-size: 15px;
-      }
+button {
+  padding: 10px 20px;
+  border-radius: 5px;
+  border: none;
+  font-size: 16px;
+  margin: 0 5px;
+  background-color: black;
+  border: 2px solid white;
+  color: lightgreen;
+}
 
-      #status div {
-        padding-bottom: 10px;
-      }
+button:hover {
+  background-color: #9480ff;
+  cursor: pointer;
+  transition: all 0.2s ease-out;
+}
 
-      #talk-video {
-        margin-top: 4%;
-        margin-left: auto;
-        margin-right: auto;
-        position: relative;
-        height: 65vh
+#puts {
+  width: 100%; /* Ensure input field takes up the full width */
+  padding: 10px; /* Add padding for better visual appearance */
+  margin-bottom: 10px; /* Add some space below the input field */
+}
 
-      }
+#status {
+  text-align: center;
+  padding: 20px 0;
+  font-size: 15px;
+}
 
-      #video-wrapper {
-        /* background: url(bg.png); */
-        background-color: black;
-        background-position: center;
-        background-size: cover;
-        height: 480px;
-        margin: auto;
-        left: 50
-        
-      }
-
-      #video-wrapper div {
-        background-color: black;
-        width: 50vw;
-        margin: 0 auto;
-        /* padding: 50px 0 0 0; */
-      }
-      video {
-        display: block;
-        /*border:1px solid;*/
-        border-radius: 50%;
-        background-color: black;
-      }
     </style>
   </head>
 
@@ -168,7 +166,7 @@
     <!-- adde "id=content" -->
     <div id="content">
       <!-- added "id=video-wrapper" -->
-      <div id="video-wrapper">
+      <div id="video-wrapper" style="margin-top: 8vh">
         <div>
           <video id="talk-video" autoplay></video>
         </div>
@@ -176,11 +174,10 @@
       <br />
 
       <!-- added div#buttons -->
-      <div id="buttons">
-        <input type="text" id="puts" style="width: 100"></input> 
+      <div id="buttons" style="margin-top: 10vh!important;">
+        <input type="text" id="puts" style="max-width: 40%"></input> 
         <button id="connect-button" type="button" style="display: none">Connect</button>
 
-       
         <button id="talk-button" type="button">Send</button>
         <button id="destroy-button" type="button" style="display: none">Destroy</button>
       </div>
