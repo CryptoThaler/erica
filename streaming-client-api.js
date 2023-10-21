@@ -500,8 +500,6 @@ document.getElementById('talk-button').onclick = async () => {
 
     // talkButton(newMessage)
 
-    // talkButton(final);
-
     console.log('log of talkButton final response:', final)
 
   } catch (error) {
