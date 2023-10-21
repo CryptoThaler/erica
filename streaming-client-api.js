@@ -362,11 +362,11 @@ forceClickButton()
 
 
 const inputFunction = async (updatedHistory) => {
-  console.log(updatedHistory, 'latest');
+  // console.log(updatedHistory, 'latest');
 
   const payload = {
     text: updatedHistory.replaceAll(
-      '<-- use text before this sentence is a conversation between you and me. isoDateStrings are provided as timestamps before the Response. If asked your thoughts or feelings, respond only with an insightful and balanced portrayal of the topic, if asked how you are feeling respond with Im doing great, thanks for asking! Using all this information, and only include date time if asked, answer the following question, and call functions if necessary. --> ', '').replaceAll('Response :', '').replaceAll('\\', ''),
+      '<-- use text before this sentence is a conversation between you and me. isoDateStrings are provided as timestamps before the Response. If asked your thoughts or feelings, respond only with an insightful and balanced portrayal of the topic, if asked how you are feeling respond with Im doing great, thanks for asking! Using all this information, and only include date time if asked, answer the following question, and call functions if necessary. --> ', '').replaceAll('Response:', '').replaceAll('\\', ''),
     code: '2c6ee24b09816a6f14f95d1698b24ead'
   };
 
@@ -398,6 +398,10 @@ const inputFunction = async (updatedHistory) => {
   return responseBody; // Return the response content
 };
 
+
+
+// *** below OG
+
 document.getElementById('talk-button').onclick = async () => {
   const a = document.getElementById('puts').value;
   console.log(a, 'the input value');
@@ -405,12 +409,10 @@ document.getElementById('talk-button').onclick = async () => {
   try {
     const input = await inputFunction(a);
     // console.log(input);
-
-
-  console.log(typeof input)
+  // console.log(typeof input)
 
 const bob = JSON.parse(input)
-console.log(bob, 'bob')
+// console.log(bob, 'bob')
     console.log(bob.reply, 'reply')
 
     const final = bob.reply
@@ -419,6 +421,40 @@ console.log(bob, 'bob')
     console.error('Error:', error);
   }
 };
+
+document.getElementById('talk-button').onclick = async () => {
+  const a = document.getElementById('puts').value;
+  // console.log(a, 'the input value');
+
+  // Limit the input to a maximum of 500 characters
+  const truncatedInput = a.substring(0, 1000);
+
+  try {
+    // Sanitize the input by removing unwanted characters or formatting
+    const sanitizedInput = sanitizeInput(truncatedInput);
+
+    const input = await inputFunction(sanitizedInput);
+    // ...
+
+    console.log(input, 'input')
+const bob = JSON.parse(input)
+
+let final = bob.reply;
+
+if(!final){ console.log('error in reply') }
+
+    talkButton(final)
+  } catch (error) {
+    console.error('Error:', error);
+  }
+};
+
+// Function to sanitize input (modify as needed)
+function sanitizeInput(input) {
+  // Example: Remove HTML tags using a regular expression
+  const sanitizedInput = input.replace(/<\/?[^>]+(>|$)/g, '');
+  return sanitizedInput;
+}
 
 
 // const theButton = document.getElementById('talk-button')

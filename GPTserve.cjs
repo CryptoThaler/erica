@@ -252,7 +252,7 @@ async function get_realtime_data(query) {
           messages: messages,
           functions: functions,
           function_call: 'auto',
-           max_tokens: 200, // Specify the desired length in tokens
+           max_tokens: 100, // Specify the desired length in tokens
           
         }, axiosConfig);
       
