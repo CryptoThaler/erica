@@ -1,24 +1,10 @@
 
 const DID_API = {
-
-  // key: "bXRtdXNpY2FuZGFydEBnbWFpbC5jb20:Xetf8nC2cYjSAQzX7H5pL",
-
   key: "cG9ja2V0ZGVza21vYmlsZUBnbWFpbC5jb20:IYSmcizHX5mKmwNrEEGQm",
-
   url: "https://api.d-id.com"
 };
 
 if (DID_API.key == '🤫') alert('Please put your api key inside ./api.json and restart..');
-
-// const input =  document.getElementById('putsd')?.value ? document.getElementById('putsd')?.value : 'didnt work sorry bro' 
-
-// const input = 'testing for pleasure'
-
-
-
-// change input here to call out to gpt API, so backend calls from other build, await them
-// then response = 'input'
-// then just have to fire the click() method on "Start"
 
 const RTCPeerConnection = (
   window.RTCPeerConnection ||
@@ -49,10 +35,6 @@ connectButton.onclick = async () => {
     return;
   }
 
-// ***
-  
-
- 
 // ***
   stopAllStreams();
   closePC();
@@ -97,8 +79,6 @@ connectButton.onclick = async () => {
 
 const talkButton = async (input) => {
 console.log(input, 'input')
-
-  // return;
   // connectionState not supported in firefox
   if (peerConnection?.signalingState === 'stable' || peerConnection?.iceConnectionState === 'connected') {
     try {
@@ -132,7 +112,6 @@ console.log(input, 'input')
   }
 };
 
-
 const destroyButton = document.getElementById('destroy-button');
 destroyButton.onclick = async () => {
   await fetch(`${DID_API.url}/talks/streams/${streamId}`, {
@@ -147,7 +126,6 @@ destroyButton.onclick = async () => {
   stopAllStreams();
   closePC();
 };
-
 function onIceGatheringStateChange() {
   iceGatheringStatusLabel.innerText = peerConnection.iceGatheringState;
   iceGatheringStatusLabel.className = 'iceGatheringState-' + peerConnection.iceGatheringState;
@@ -189,7 +167,6 @@ function onSignalingStateChange() {
   signalingStatusLabel.innerText = peerConnection.signalingState;
   signalingStatusLabel.className = 'signalingState-' + peerConnection.signalingState;
 }
-
 function onVideoStatusChange(videoIsPlaying, stream) {
   let status;
   if (videoIsPlaying) {
@@ -203,7 +180,6 @@ function onVideoStatusChange(videoIsPlaying, stream) {
   streamingStatusLabel.innerText = status;
   streamingStatusLabel.className = 'streamingState-' + status;
 }
-
 function onTrack(event) {
   /**
    * The following code is designed to provide information about wether currently there is data
@@ -229,7 +205,6 @@ function onTrack(event) {
     });
   }, 500);
 }
-
 async function createPeerConnection(offer, iceServers) {
   if (!peerConnection) {
     peerConnection = new RTCPeerConnection({ iceServers });
@@ -252,7 +227,6 @@ async function createPeerConnection(offer, iceServers) {
 
   return sessionClientAnswer;
 }
-
 function setVideoElement(stream) {
   if (!stream) return;
   talkVideo.srcObject = stream;
@@ -266,13 +240,11 @@ function setVideoElement(stream) {
       .catch((e) => {});
   }
 }
-
 function playIdleVideo() {
   talkVideo.srcObject = undefined;
   talkVideo.src = './redhead.mp4';
   talkVideo.loop = true;
 }
-
 function stopAllStreams() {
   if (talkVideo.srcObject) {
     console.log('stopping video streams');
@@ -280,7 +252,6 @@ function stopAllStreams() {
     talkVideo.srcObject = null;
   }
 }
-
 function closePC(pc = peerConnection) {
   if (!pc) return;
   console.log('stopping peer connection');
@@ -322,17 +293,10 @@ async function fetchWithRetries(url, options, retries = 1) {
   }
 }
 
-
 function forceClickButton() {
   connectButton.click();
 }
 forceClickButton()
-
-// setTimeout(()=> {
-//   talkButton(input)}, 4000)
-
-//  talkButton(input)
-
 
 const inputFunction = async (updatedHistory) => {
   // console.log(updatedHistory, 'latest');
@@ -384,16 +348,13 @@ function updateConversationHistory(newMessage) {
 
 document.getElementById('talk-button').onclick = async () => {
   const a = document.getElementById('puts').value;
-  
   try {
    
     const theHistory = localStorage.getItem('conversationHistory') || ''
     const latestMessage = `${theHistory} Question: ${a}`
-
     const input = await inputFunction(latestMessage);
 
     const bob = JSON.parse(input);
-
     let final = bob.reply;
 
     if (!final) {
@@ -407,12 +368,11 @@ document.getElementById('talk-button').onclick = async () => {
     // update localStorage with new question and responses
     updateConversationHistory(newMessage);
 
-    // Trigger the talkButton function with the final response
+    const finalSpokenMessage = newSpokenMessage.replaceAll("Question:", "").replaceAll("Response:", "")
     // send newMessage to talkButton to be spoken
 
-   talkButton(newSpokenMessage.replaceAll("Question:", "").replaceAll("Response:", ""))
-
-    console.log('spoken message: ', newSpokenMessage)
+   talkButton(finalSpokenMessage)
+   console.log('spoken message: ', finalSpokenMessage)
 
   } catch (error) {
     console.error('Error:', error);

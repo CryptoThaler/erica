@@ -15,10 +15,6 @@ Next steps:
 
 Text-to-Speech enabled for input (Google is much better than Microsoft)
 Simple clear/mute/stop functionality
-<!-- Front end hard-coded .env for security -->
-
-
-
 
 # Personalities
 
