@@ -1,19 +1,18 @@
-Hey!!!
-
-Meet... 
+Hey!! Meet... 
 
 █▀▀ █▀█ █ █▀▀ ▄▀█
-██▄ █▀▄ █ █▄▄ █▀█  --> a talking chatbot with photo animation
+██▄ █▀▄ █ █▄▄ █▀█  
+
+--> a talking ai chatbot with photo animation and live search
 
                        created with GPT Api and D-ID
-
 
 This is a proof of concept, not cost efficient at the moment. 
 But it sure is pretty damn cool.
 
 Next steps:
 
-Text-to-Speech enabled for input (Google is much better than Microsoft)
+Text-to-Speech enabled for input (Google is much better than Microsoft Speech Recognition)
 Simple clear/mute/stop functionality
 
 # Personalities
